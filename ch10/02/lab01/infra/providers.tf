@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "tf-core-tfstate-bespin-6"
+    bucket       = "tf-core-tfstate-kdt4"
     key          = "10.02/lab01/infra/terraform.tfstate"
     region       = "ap-northeast-2"
     encrypt      = true
