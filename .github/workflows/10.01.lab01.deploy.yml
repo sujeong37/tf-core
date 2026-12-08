@@ -1,0 +1,32 @@
+name: 10.01.lab01 deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["ch10/01/lab01/*.tf"]
+
+env:
+  TF_VERSION: "1.17.2"
+  AWS_REGION: "ap-northeast-2"  
+  WORKING_DIR: "ch10/01/lab01"
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform Init
+        working-directory: ${{ env.WORKING_DIR }}
+        run: terraform init -input=false
+
+      - name: Terraform Apply
+        working-directory: ${{ env.WORKING_DIR }}
+        run: terraform apply -input=false -auto-approve
