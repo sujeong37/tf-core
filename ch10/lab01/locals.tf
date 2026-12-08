@@ -4,5 +4,5 @@ locals {
 
   namespace = "${local.org}-${local.project}"
 
-  message = "Hello Terraform from ${local.namespace}"
+  message = "Hello Git Action from ${local.namespace}"
 }
