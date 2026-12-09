@@ -3,7 +3,7 @@ name: 10.03.lab01 deploy
 on:
   push:
     branches: [main]
-    paths: ["ch10/03/lab01/infra/core/*.tf"]
+    paths: ["ch10/03/lab01/infra/*.tf"]
 
 permissions:
   id-token: write
